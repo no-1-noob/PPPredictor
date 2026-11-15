@@ -46,7 +46,13 @@ namespace PPPredictor.Shared.Manager
         private async Task WaitForRefresh(Enums.Leaderboard leaderboard, PPPScoreSetData data)
         {
             await Task.Delay(5000);
-            OnScoreSet?.Invoke(this, data);
+            OnScoreSet?.Invoke(this, new PPPScoreSetData()
+            {
+                leaderboardName = leaderboard.ToString(),
+                hash = data.hash,
+                userId = data.userId,
+                context = data.context
+            });
             dctWaitingRefresh.Remove($"{leaderboard}_{data.hash}");
         }
 

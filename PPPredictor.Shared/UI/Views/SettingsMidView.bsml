@@ -27,20 +27,20 @@
     <text text='Stream overlay' italics='true' align='Center' font-size='4' />
     <string-setting text='Port' value='stream-overlay-port' bind-value='true' apply-on-change='true'></string-setting>
     <text text='Reset' italics='true' align='Center' font-size='4' />
-    <button text='Reset cache (scores/stars/etc.)' on-click='reset-cache' min-width='16' pref-height='8' interactable='true'/>
-    <button text='Reset settings' on-click='reset-settings' min-width='16' pref-height='8' interactable='true'/>
-    <modal id='resetSettingsModal' show-event='open-reset-settings-modal' hide-event='close-reset-settings-modal' click-off-closes="true" anchor-pos-y='10' size-delta-x='80' size-delta-y='15' move-to-center='true'>
-      <vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize'>
-        <text text='Do you want to reset your settings?'></text>
+    <button text='Reset cache (scores/stars/session/etc.)' on-click='reset-cache' min-width='16' pref-height='8' interactable='true'/>
+    <button text='Reset mod' on-click='reset-settings' min-width='16' pref-height='8' interactable='true'/>
+    <modal id='resetSettingsModal' show-event='open-reset-settings-modal' hide-event='close-reset-settings-modal' click-off-closes="true" anchor-pos-y='10' size-delta-x='80' size-delta-y='32' move-to-center='true'>
+      <vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize' preferred-width='72' spacing='2' pad-top='2' pad-bottom='2'>
+        <text text='Restore all settings to defaults and clear cached data and all sessions?&#10;Data will be downloaded again as needed.' preferred-width='72' font-size='4' align='Center' word-wrapping='true'></text>
         <horizontal horizontal-fit='PreferredSize' spacing='2' pad-left='0' align='Center' child-align='MiddleLeft'>
           <button text='Reset' on-click='confirm-reset-settings-modal'/>
           <button text='Cancel' click-event='close-reset-settings-modal'/>
         </horizontal>
       </vertical>
     </modal>
-    <modal id='resetCacheModal' show-event='open-reset-cache-modal' hide-event='close-reset-cache-modal' click-off-closes="true" anchor-pos-y='10' size-delta-x='80' size-delta-y='15' move-to-center='true'>
-      <vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize'>
-        <text text='Do you want to reset your cache (Scores/Stars/etc.) ?'></text>
+    <modal id='resetCacheModal' show-event='open-reset-cache-modal' hide-event='close-reset-cache-modal' click-off-closes="true" anchor-pos-y='10' size-delta-x='80' size-delta-y='32' move-to-center='true'>
+      <vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize' preferred-width='72' spacing='2' pad-top='2' pad-bottom='2'>
+        <text text='Clear cached scores, map ratings, and all sessions across every leaderboard and context?&#10;Your settings will be kept.' preferred-width='72' font-size='4' align='Center' word-wrapping='true'></text>
         <horizontal horizontal-fit='PreferredSize' spacing='2' pad-left='0' align='Center' child-align='MiddleLeft'>
           <button text='Reset' on-click='confirm-reset-cache-modal'/>
           <button text='Cancel' click-event='close-reset-cache-modal'/>

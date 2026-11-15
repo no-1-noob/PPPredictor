@@ -115,7 +115,7 @@ namespace PPPredictor.Counter
         public void UpdateCounterText(LeaderBoardGameplayInfo gamePlayInfo)
         {
             string percentageThresholdColor = DisplayHelper.GetDisplayColor(0, false);
-            if (gamePlayInfo.percentage > gamePlayInfo.targetPercentage && Plugin.ProfileInfo.CounterHighlightTargetPercentage)
+            if (gamePlayInfo.percentage >= gamePlayInfo.targetPercentage && Plugin.ProfileInfo.CounterHighlightTargetPercentage)
             {
                 percentageThresholdColor = DisplayHelper.GetDisplayColor(1, false);
             }

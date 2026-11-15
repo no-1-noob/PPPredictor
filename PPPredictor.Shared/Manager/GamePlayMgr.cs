@@ -197,6 +197,7 @@ namespace PPPredictor.Manager
             foreach (LeaderBoardGameplayInfo gamePlayInfo in gamePlayInfo.lsInfo)
             {
                 gamePlayInfo.percentage = percentage;
+                gamePlayInfo.ppSuffix = ppPredictorMgr.GetPPSuffixForLeaderboard(gamePlayInfo.leaderboard);
                 gamePlayInfo.pp = ppPredictorMgr.GetPPAtPercentageForCalculator(gamePlayInfo.leaderboard, percentage, _levelFailed, _levelPause, _levelFailed ? gamePlayInfo.failedBeatMapInfo : gamePlayInfo.modifiedBeatMapInfo);
                 gamePlayInfo.ppGain = Math.Round(ppPredictorMgr.GetPPGainForCalculator(gamePlayInfo.leaderboard, gamePlayInfo.pp), 2);
                 if (gamePlayInfo.maxPP == -1) gamePlayInfo.maxPP = ppPredictorMgr.GetMaxPPForCalculator(gamePlayInfo.leaderboard);
