@@ -234,10 +234,7 @@ namespace PPPredictor.Shared.Manager
 
         public void UpdateCurrentAndCheckResetSession(bool v)
         {
-            foreach (var item in _lsPPPredictor)
-            {
-                item.UpdateCurrentAndCheckResetSession(v, false);
-            }
+            _currentPPPredictor.UpdateCurrentAndCheckResetSession(v, false);
         }
 
         public void RefreshCurrentData(int v, bool doPlayerFetch, bool refreshStars = false)
